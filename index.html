@@ -1,0 +1,1590 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>קול הנט | אותה ידיעה. בלי רעש.</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800;900&display=swap");
+
+    :root {
+      --accent: #1f7a8c;
+      --dark: #142124;
+      --muted: #68706d;
+      --border: #ded9cf;
+      --bg: #f5f1e9;
+      --paper: #fffdf8;
+      --soft: #edf6f4;
+      --ink: #172126;
+      --warm: #d99a3d;
+      --warm-soft: #fbf1dd;
+      --accent-soft: #dff0ee;
+      --shadow: 0 10px 26px rgba(20, 33, 36, .08);
+      --font-hebrew: "Assistant", "Noto Sans Hebrew", "Segoe UI", Arial, sans-serif;
+
+      --c-politics: #c2410c;
+      --c-politics-soft: #fde8db;
+      --c-economy: #15803d;
+      --c-economy-soft: #dcf3e3;
+      --c-sports: #1f7a8c;
+      --c-sports-soft: #dff0ee;
+      --c-world: #6d28d9;
+      --c-world-soft: #ede4fb;
+      --c-education: #b45309;
+      --c-education-soft: #fbebd2;
+      --c-security: #1d4ed8;
+      --c-security-soft: #dfe8fc;
+      --c-tech: #be185d;
+      --c-tech-soft: #fbe0ec;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--dark);
+      font-family: var(--font-hebrew);
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1280px, calc(100% - 28px));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 253, 248, .98);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, .03);
+    }
+
+    .topline {
+      min-height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 13px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topline-meta,
+    .user-tools {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      white-space: nowrap;
+    }
+
+    .masthead {
+      display: grid;
+      direction: ltr;
+      grid-template-columns: auto minmax(260px, 1fr) auto;
+      align-items: center;
+      gap: 18px;
+      padding: 16px 0 14px;
+    }
+
+    .brand {
+      grid-column: 3;
+      justify-self: end;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: right;
+      direction: rtl;
+    }
+
+    .brand-mark {
+      width: 68px;
+      height: 50px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--dark);
+      color: #fff;
+      box-shadow: inset -7px 0 0 var(--accent), inset 7px 0 0 var(--warm);
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .brand-name {
+      display: block;
+      font-size: 43px;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .tagline {
+      display: block;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 800;
+      margin-top: 3px;
+    }
+
+    .search {
+      grid-column: 2;
+      justify-self: center;
+      width: min(100%, 520px);
+      position: relative;
+      direction: rtl;
+    }
+
+    .search input {
+      width: 100%;
+      height: 38px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0 38px 0 12px;
+      outline: none;
+      background: var(--paper);
+      color: var(--dark);
+    }
+
+    .search input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+    }
+
+    .listen-mode {
+      grid-column: 1;
+      justify-self: end;
+      direction: rtl;
+      border: 1px solid var(--accent);
+      background: var(--soft);
+      color: var(--accent);
+      box-shadow: inset 0 -2px 0 rgba(31, 122, 140, .15);
+      min-height: 38px;
+      border-radius: 4px;
+      padding: 0 14px;
+      font-weight: 900;
+    }
+
+    .listen-mode:hover {
+      background: var(--accent-soft);
+      color: #fff;
+      background: var(--accent);
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      overflow-x: auto;
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-row a {
+      display: block;
+      padding: 12px 15px 11px;
+      border-bottom: 3px solid transparent;
+      font-size: 15px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .nav-row a:first-child {
+      border-bottom-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .ticker {
+      background: var(--accent-soft);
+      color: var(--dark);
+      font-weight: 900;
+      font-size: 16px;
+      border-bottom: 1px solid #c9dfdc;
+    }
+
+    .ticker .container {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 9px 0;
+      overflow: hidden;
+    }
+
+    .ticker-label {
+      background: var(--accent);
+      color: #fff;
+      border-radius: 3px;
+      padding: 2px 8px;
+      white-space: nowrap;
+    }
+
+    .ticker-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .quick-strip {
+      background: #fffcf5;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+
+    .quick-item {
+      padding: 13px 16px;
+      min-height: 76px;
+      border-left: 1px solid var(--border);
+      display: grid;
+      align-content: center;
+      gap: 4px;
+      position: relative;
+    }
+
+    .quick-item::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 16px;
+      inset-block-start: 0;
+      width: 42px;
+      height: 3px;
+      background: var(--warm);
+    }
+
+    .quick-item:last-child {
+      border-left: 0;
+    }
+
+    .quick-item b {
+      display: block;
+      font-size: 14px;
+      line-height: 1.32;
+    }
+
+    .quick-item span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 22px;
+      align-items: start;
+      padding: 24px 0 34px;
+    }
+
+    .hero {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: minmax(300px, .95fr) minmax(330px, 1.05fr);
+      align-items: stretch;
+      min-height: 480px;
+    }
+
+    .hero .media {
+      height: auto;
+      min-height: 100%;
+      align-self: stretch;
+    }
+
+    .media {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(31, 122, 140, .12), rgba(217, 154, 61, .10)),
+        repeating-linear-gradient(45deg, #fffaf0 0, #fffaf0 12px, #edf2ef 12px, #edf2ef 24px);
+      min-height: 100%;
+    }
+
+    .media img {
+      width: 100%;
+      height: 100%;
+      min-height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .media img.is-missing {
+      display: none;
+    }
+
+    .fallback {
+      display: none;
+      position: absolute;
+      inset: 0;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      text-align: center;
+      color: #2a2a2a;
+      font-weight: 900;
+      font-size: 26px;
+    }
+
+    .media img.is-missing + .fallback {
+      display: flex;
+    }
+
+    .category {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(31, 122, 140, .22);
+      border-radius: 3px;
+      padding: 4px 9px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .category--politics { background: var(--c-politics-soft); color: var(--c-politics); border-color: color-mix(in srgb, var(--c-politics) 30%, transparent); }
+    .category--economy { background: var(--c-economy-soft); color: var(--c-economy); border-color: color-mix(in srgb, var(--c-economy) 30%, transparent); }
+    .category--sports { background: var(--c-sports-soft); color: var(--c-sports); border-color: color-mix(in srgb, var(--c-sports) 30%, transparent); }
+    .category--world { background: var(--c-world-soft); color: var(--c-world); border-color: color-mix(in srgb, var(--c-world) 30%, transparent); }
+    .category--education { background: var(--c-education-soft); color: var(--c-education); border-color: color-mix(in srgb, var(--c-education) 30%, transparent); }
+    .category--security { background: var(--c-security-soft); color: var(--c-security); border-color: color-mix(in srgb, var(--c-security) 30%, transparent); }
+    .category--tech { background: var(--c-tech-soft); color: var(--c-tech); border-color: color-mix(in srgb, var(--c-tech) 30%, transparent); }
+
+    .topic-pill--politics { border-color: color-mix(in srgb, var(--c-politics) 35%, transparent); background: var(--c-politics-soft); }
+    .topic-pill--sports { border-color: color-mix(in srgb, var(--c-sports) 35%, transparent); background: var(--c-sports-soft); }
+    .topic-pill--education { border-color: color-mix(in srgb, var(--c-education) 35%, transparent); background: var(--c-education-soft); }
+    .topic-pill--security { border-color: color-mix(in srgb, var(--c-security) 35%, transparent); background: var(--c-security-soft); }
+    .topic-pill--world { border-color: color-mix(in srgb, var(--c-world) 35%, transparent); background: var(--c-world-soft); }
+
+    .topic-pill--politics .topic-count { background: var(--c-politics); color: #fff; }
+    .topic-pill--sports .topic-count { background: var(--c-sports); color: #fff; }
+    .topic-pill--education .topic-count { background: var(--c-education); color: #fff; }
+    .topic-pill--security .topic-count { background: var(--c-security); color: #fff; }
+    .topic-pill--world .topic-count { background: var(--c-world); color: #fff; }
+
+    .quick-item--politics::before { background: var(--c-politics); }
+    .quick-item--education::before { background: var(--c-education); }
+    .quick-item--sports::before { background: var(--c-sports); }
+    .quick-item--security::before { background: var(--c-security); }
+
+    .hero-body {
+      padding: 26px 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 44px;
+      line-height: 1.04;
+      letter-spacing: 0;
+      font-weight: 900;
+    }
+
+    .summary {
+      margin: 0;
+      color: #333;
+      font-size: 18px;
+      line-height: 1.62;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .meta-row span {
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 4px 7px;
+      background: #fbf8ef;
+    }
+
+    .source-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .source-pills a,
+    .source-pills span {
+      border: 1px solid var(--border);
+      background: #fffdf8;
+      color: #333;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+      margin-top: 2px;
+    }
+
+    .audio-btn,
+    .primary-btn,
+    .ghost-btn {
+      min-height: 38px;
+      border-radius: 4px;
+      border: 1px solid var(--accent);
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 13px;
+    }
+
+    .audio-btn {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .play-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      color: var(--warm);
+      font-size: 11px;
+      line-height: 1;
+    }
+
+    .duration {
+      color: #e8e8e8;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .primary-btn {
+      background: var(--warm-soft);
+      border-color: rgba(217, 154, 61, .45);
+      color: var(--dark);
+    }
+
+    .ghost-btn {
+      background: #fffdf8;
+      color: var(--dark);
+      border-color: var(--border);
+    }
+
+    .breakdown {
+      margin-top: 3px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .breakdown article,
+    .source-drawer {
+      border: 1px solid var(--border);
+      background: #fbf8ef;
+      border-radius: 5px;
+      padding: 11px;
+    }
+
+    .breakdown h3,
+    .source-drawer h4 {
+      margin: 0 0 5px;
+      font-size: 14px;
+      line-height: 1.25;
+      font-weight: 900;
+    }
+
+    .breakdown p,
+    .source-drawer p {
+      margin: 0;
+      color: #444;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 24px 0 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title h2 {
+      margin: 0;
+      color: var(--dark);
+      padding: 0 12px 8px 0;
+      border-inline-start: 5px solid var(--warm);
+      padding-inline-start: 10px;
+      font-size: 21px;
+      line-height: 1.2;
+    }
+
+    .section-title span {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      padding-inline-start: 12px;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .story-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      box-shadow: 0 5px 16px rgba(20, 33, 36, .05);
+      display: grid;
+      grid-template-columns: 42% minmax(0, 1fr);
+      min-height: 286px;
+    }
+
+    .story-card .media {
+      min-height: 286px;
+    }
+
+    .story-content {
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .story-card h3 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.16;
+      font-weight: 900;
+    }
+
+    .story-card p {
+      margin: 0;
+      color: #444;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .compact-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .compact-meta span {
+      background: #f7f4eb;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 3px 6px;
+    }
+
+    .story-card .actions {
+      margin-top: auto;
+    }
+
+    .story-card .audio-btn,
+    .story-card .primary-btn {
+      min-height: 34px;
+      padding: 0 10px;
+      font-size: 13px;
+    }
+
+    .story-card .play-dot {
+      width: 21px;
+      height: 21px;
+      font-size: 10px;
+    }
+
+    .source-drawer {
+      padding: 9px;
+    }
+
+    .source-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 7px;
+    }
+
+    .source-tags span {
+      background: #fffdf8;
+      border: 1px solid var(--border);
+      color: #333;
+      border-radius: 3px;
+      padding: 3px 7px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .sidebar {
+      display: grid;
+      gap: 14px;
+    }
+
+    .side-module {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(20, 33, 36, .045);
+    }
+
+    .side-module h2 {
+      margin: 0;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      box-shadow: inset 0 -3px 0 var(--accent-soft);
+      font-size: 18px;
+      line-height: 1.2;
+      font-weight: 900;
+    }
+
+    .side-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .side-list li {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      border-inline-start: 3px solid transparent;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .side-list li:last-child {
+      border-bottom: 0;
+    }
+
+    .side-list li.li--politics { border-inline-start-color: var(--c-politics); }
+    .side-list li.li--education { border-inline-start-color: var(--c-education); }
+    .side-list li.li--security { border-inline-start-color: var(--c-security); }
+    .side-list li.li--sports { border-inline-start-color: var(--c-sports); }
+
+    .time {
+      display: inline-block;
+      background: var(--warm-soft);
+      color: var(--warm);
+      font-weight: 900;
+      font-size: 12px;
+      border-radius: 3px;
+      padding: 2px 6px;
+      margin-left: 7px;
+    }
+
+    .weather-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .weather-grid div {
+      background: var(--paper);
+      padding: 11px 12px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 2px 10px;
+    }
+
+    .weather-icon {
+      grid-row: span 2;
+      font-size: 26px;
+      line-height: 1;
+    }
+
+    .weather-grid b {
+      font-size: 18px;
+    }
+
+    .weather-grid span {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .topic-strip {
+      background: #fffcf5;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topic-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 0;
+    }
+
+    .topic-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .topic-pill .topic-icon {
+      font-size: 15px;
+    }
+
+    .topic-pill .topic-count {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .worldcup-bar {
+      background: var(--dark);
+      color: #fff;
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    .worldcup-bar .container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      overflow-x: auto;
+    }
+
+    .wc-tag {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--warm);
+      color: var(--dark);
+      border-radius: 3px;
+      padding: 3px 9px;
+      font-weight: 900;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .wc-moment {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .wc-score {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, .1);
+      border-radius: 3px;
+      padding: 3px 9px;
+      font-weight: 900;
+    }
+
+    .wc-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #ff8a8a;
+      font-weight: 900;
+      font-size: 12px;
+    }
+
+    .wc-live::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ff5555;
+      box-shadow: 0 0 0 0 rgba(255, 85, 85, .6);
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 85, 85, .55); }
+      70% { box-shadow: 0 0 0 6px rgba(255, 85, 85, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 85, 85, 0); }
+    }
+
+    .score-row {
+      display: grid;
+      grid-template-columns: 118px 1fr 38px;
+      gap: 8px;
+      align-items: center;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .score-row + .score-row {
+      border-top: 1px solid var(--border);
+    }
+
+    .bar-track {
+      height: 9px;
+      background: #ece6da;
+      overflow: hidden;
+      border-radius: 999px;
+    }
+
+    .bar {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--warm));
+      border-radius: inherit;
+    }
+
+    .clean-list a {
+      display: block;
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .clean-list a:last-child {
+      border-bottom: 0;
+    }
+
+    .feature-block {
+      background: #fffaf0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 0 32px;
+    }
+
+    .feature-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .feature-head h2 {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.2;
+      font-weight: 900;
+    }
+
+    .mini-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      color: var(--dark);
+      background: var(--accent-soft);
+      border: 1px solid rgba(31, 122, 140, .2);
+      padding: 8px 11px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .feature-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px;
+      min-height: 122px;
+      background: var(--paper);
+      display: grid;
+      align-content: start;
+      gap: 8px;
+    }
+
+    .feature-card b {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--warm-soft);
+      color: var(--accent);
+      border: 1px solid rgba(217, 154, 61, .45);
+      font-size: 17px;
+    }
+
+    .feature-card h3 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.25;
+      font-weight: 900;
+    }
+
+    .site-footer {
+      background: var(--dark);
+      color: #fff;
+      padding: 24px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .site-footer p {
+      margin: 0;
+      color: #e0e0e0;
+      font-size: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    @media (max-width: 1120px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .masthead {
+        grid-template-columns: 1fr;
+        direction: rtl;
+        gap: 12px;
+      }
+
+      .brand,
+      .search,
+      .listen-mode {
+        grid-column: auto;
+        justify-self: stretch;
+      }
+
+      .brand {
+        justify-content: center;
+      }
+
+      .search {
+        width: 100%;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero .media {
+        position: static;
+        height: 340px;
+      }
+
+      .breakdown,
+      .feature-grid,
+      .quick-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .story-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-head {
+        align-items: start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(100% - 18px, 1280px);
+      }
+
+      .topline {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+        padding: 8px 0;
+      }
+
+      .topline-meta,
+      .user-tools {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .brand-name {
+        font-size: 34px;
+      }
+
+      .brand-mark {
+        width: 58px;
+        height: 44px;
+        font-size: 21px;
+      }
+
+      .nav-row {
+        justify-content: flex-start;
+      }
+
+      .quick-grid,
+      .breakdown,
+      .sidebar,
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .worldcup-bar .container,
+      .topic-grid {
+        flex-wrap: nowrap;
+      }
+
+      .hero h1 {
+        font-size: 31px;
+      }
+
+      .summary {
+        font-size: 16px;
+      }
+
+      .hero-body {
+        padding: 18px;
+      }
+
+      .story-card {
+        grid-template-columns: 1fr;
+      }
+
+      .story-card .media {
+        min-height: 220px;
+      }
+
+      .section-title {
+        align-items: start;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .section-title span {
+        padding-inline-start: 0;
+      }
+
+      .footer-inner {
+        align-items: start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container topline">
+      <div class="topline-meta">
+        <span>שבת, 4.7.26</span>
+        <span>תל אביב 29°</span>
+        <span>עדכון אחרון 14:30</span>
+      </div>
+      <div class="user-tools">
+        <a href="#method">מתודולוגיה</a>
+        <a href="#sources">מקורות</a>
+        <a href="#contact">כניסה</a>
+      </div>
+    </div>
+
+    <div class="container masthead">
+      <button class="listen-mode" type="button">הפעל מצב האזנה</button>
+      <a class="brand" href="#" aria-label="קול הנט">
+        <span class="brand-mark">קול</span>
+        <span>
+          <span class="brand-name">קול הנט</span>
+          <span class="tagline">אותה ידיעה. בלי רעש.</span>
+        </span>
+      </a>
+      <label class="search">
+        <span class="search-icon">⌕</span>
+        <input type="search" placeholder="חיפוש ידיעה, מקור או נושא" aria-label="חיפוש">
+      </label>
+    </div>
+
+    <nav class="container nav-row" aria-label="ניווט ראשי">
+      <a href="#">ראשי</a>
+      <a href="#">פוליטיקה</a>
+      <a href="#">ביטחון</a>
+      <a href="#">כלכלה</a>
+      <a href="#">ספורט</a>
+      <a href="#">חינוך</a>
+      <a href="#">טכנולוגיה</a>
+      <a href="#">בריאות</a>
+      <a href="#">מתודולוגיה</a>
+    </nav>
+  </header>
+
+  <section class="ticker" aria-label="תמונת מצב">
+    <div class="container">
+      <span class="ticker-label">תמונת מצב</span>
+      <span class="ticker-text">תמונת מצב מתעדכנת | חופשת הקיץ במערכת החינוך בישראל החלה לאחר סיום הלימודים | במונדיאל דווח על קריאה להגנה רחבה יותר על שחקנים מפני שיח פוגעני | בישראל מדווחים על עלייה באירועי סייבר עוינים</span>
+    </div>
+  </section>
+
+  <section class="worldcup-bar" aria-label="עדכון מונדיאל חי">
+    <div class="container">
+      <span class="wc-tag">⚽ מונדיאל 2026</span>
+      <span class="wc-live">בשידור</span>
+      <span class="wc-moment">קנדה <span class="wc-score">0 - 1</span> מרוקו · דקה 50׳ · שער: אונאחי</span>
+      <span class="wc-moment">ישראל <span class="wc-score">2 - 1</span> יוון</span>
+      <span class="wc-moment">פורטוגל <span class="wc-score">1 - 1</span> הולנד</span>
+    </div>
+  </section>
+
+  <section class="topic-strip" aria-label="נושאים חמים">
+    <div class="container topic-grid">
+      <span class="topic-pill topic-pill--politics"><span class="topic-icon">💰</span>יוקר המחיה <span class="topic-count">6</span></span>
+      <span class="topic-pill topic-pill--sports"><span class="topic-icon">⚽</span>מונדיאל 2026 <span class="topic-count">9</span></span>
+      <span class="topic-pill topic-pill--education"><span class="topic-icon">🏫</span>חינוך דיגיטלי <span class="topic-count">4</span></span>
+      <span class="topic-pill topic-pill--security"><span class="topic-icon">🛰️</span>טכנולוגיה בשטח <span class="topic-count">5</span></span>
+      <span class="topic-pill topic-pill--world"><span class="topic-icon">🌐</span>X ופוליטיקה <span class="topic-count">3</span></span>
+      <span class="topic-pill"><span class="topic-icon">🌤️</span>מזג אוויר <span class="topic-count">עודכן 14:30</span></span>
+    </div>
+  </section>
+
+  <section class="quick-strip">
+    <div class="container quick-grid">
+      <a class="quick-item quick-item--politics" href="#">
+        <b>כלכלה ומדיניות: נתניהו קרא לפתוח השנה בתהליך לצמצום התלות בסיוע אמריקאי</b>
+        <span>על בסיס פרסום מ־1.7</span>
+      </a>
+      <a class="quick-item quick-item--education" href="#">
+        <b>חינוך: תלמידי היסודי סיימו את שנת הלימודים ב־30 ביוני; חטיבות ותיכונים כבר בחופשה מ־20 ביוני</b>
+        <span>רלוונטי לתמונת היום</span>
+      </a>
+      <a class="quick-item quick-item--sports" href="#">
+        <b>מונדיאל 2026: ארגון השחקנים קרא לפעולה רחבה יותר נגד שיח גזעני ופוגעני סביב הטורניר</b>
+        <span>פורסם היום</span>
+      </a>
+      <a class="quick-item quick-item--security" href="#">
+        <b>סייבר: דווח על קפיצה מכ־1,600 לכ־4,800 אירועים עוינים נגד ישראל בחודש יוני</b>
+        <span>טכנולוגיה וביטחון</span>
+      </a>
+    </div>
+  </section>
+
+  <main class="container layout">
+    <div class="main-column">
+      <article class="hero">
+        <figure class="media" aria-label="פוליטיקה וכלכלה">
+          <img src="assets/cost-of-living-israel.jpg" alt="שוק ישראלי ורקע כלכלי" onerror="this.classList.add('is-missing')">
+          <figcaption class="fallback">פוליטיקה וכלכלה</figcaption>
+        </figure>
+        <div class="hero-body">
+          <span class="category category--politics">הידיעה המרכזית</span>
+          <h1>יוקר המחיה: ההצהרה הפוליטית, תגובות הכלכלנים והסערה ברשת</h1>
+          <p class="summary">ראש הממשלה פרסם ברשתות החברתיות הודעה וסרטון בנושא יוקר המחיה, ובהם הציג צעדים אפשריים מול רשתות השיווק והמונופולים. לאחר הפרסום הופיעו תגובות מצד גורמים כלכליים, אנשי עסקים וגולשים, שהתמקדו בשאלת האחריות לעליות המחירים ובהשפעת מדיניות הממשלה על הציבור.</p>
+          <div class="meta-row">
+            <span>עודכן: היום, 14:30</span>
+            <span>תחום: פוליטיקה וכלכלה</span>
+            <span>זמן קריאה: 3 דק׳</span>
+            <span>מקורות: X, Facebook, TheMarker, תגובות ציבוריות</span>
+          </div>
+          <div class="source-pills" id="sources">
+            <a href="#source-x">X / Twitter</a>
+            <a href="#source-facebook">Facebook</a>
+            <a href="#source-themarker">TheMarker</a>
+            <span>תגובות ציבוריות</span>
+          </div>
+          <div class="source-drawer">
+            <h4>מקורות</h4>
+            <div class="source-tags">
+              <span>מקור רשמי</span>
+              <span>פרסום ברשת</span>
+              <span>תגובה מקצועית</span>
+              <span>תגובות ציבוריות</span>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="audio-btn" type="button" data-duration="01:42">
+              <span class="play-dot">▶</span>
+              <span class="audio-label">האזנה לכתבה</span>
+              <span class="duration">01:42</span>
+            </button>
+            <a class="primary-btn" href="#">קרא ניתוח מלא</a>
+            <a class="ghost-btn" href="#sources">מקורות הידיעה</a>
+          </div>
+          <section class="breakdown" aria-label="ניתוח הידיעה">
+            <article>
+              <h3>מה נאמר במקור</h3>
+              <p>הפרסום הרשמי הציג את יוקר המחיה כנושא המחייב פעולה מול גורמים מסחריים גדולים.</p>
+            </article>
+            <article>
+              <h3>איך הסיקור התפתח</h3>
+              <p>לאחר הפרסום נוספו תגובות מצד כלכלנים, אנשי עסקים וגולשים, והדיון עבר משאלה מסחרית לשאלת מדיניות ציבורית.</p>
+            </article>
+            <article>
+              <h3>תגובות מרכזיות</h3>
+              <p>תגובות מקצועיות הדגישו מס, תקציב ותחרות; תגובות ברשת השתמשו בהומור כדי להמחיש את תחושת הציבור.</p>
+            </article>
+            <article>
+              <h3>מה חשוב לדעת</h3>
+              <p>הידיעה מרכזת את ההצהרה, ההקשר הכלכלי והתגובות הבולטות בלי לייחס כוונה או לקבוע מסקנה פוליטית.</p>
+            </article>
+          </section>
+        </div>
+      </article>
+
+      <div class="section-title">
+        <h2>כותרות נוספות</h2>
+        <span>תקצירים ניטרליים עם מקורות והקשר עובדתי</span>
+      </div>
+
+      <section class="story-grid" aria-label="כתבות נוספות">
+        <article class="story-card">
+          <figure class="media" aria-label="כלכלה עולמית">
+            <img src="assets/elon-economy.jpg" alt="מסך שוק ההון ורשתות חברתיות" style="object-position: center 20%" onerror="this.classList.add('is-missing')">
+            <figcaption class="fallback">כלכלה עולמית</figcaption>
+          </figure>
+          <div class="story-content">
+            <span class="category category--economy">כלכלה</span>
+            <h3>תחזית כלכלית של אילון מאסק עוררה ביקורת מקצועית ועקיצות ברשת</h3>
+            <p>אילון מאסק פרסם ב-X תחזית כלכלית בנוגע להתייעלות וקיצוצים במגזר הציבורי בארה״ב. לאחר מכן הופיעו תגובות מצד פוליטיקאים וכלכלנים, שטענו כי חלק מהצעדים עלולים לפגוע בשכבות חלשות ולשרת אינטרסים תאגידיים.</p>
+            <div class="source-pills">
+              <a href="#source-x">X / Twitter</a>
+              <a href="#source-guardian">El País</a>
+            </div>
+            <div class="compact-meta">
+              <span>2 דק׳</span>
+              <span>5 מקורות</span>
+              <span>עודכן 13:55</span>
+            </div>
+            <div class="source-drawer">
+              <h4>מקורות</h4>
+              <div class="source-tags">
+                <span>פרסום ברשת</span>
+                <span>תגובה מקצועית</span>
+                <span>תגובות ציבוריות</span>
+              </div>
+            </div>
+            <div class="actions">
+              <button class="audio-btn" type="button" data-duration="01:18"><span class="play-dot">▶</span><span class="audio-label">האזנה</span><span class="duration">01:18</span></button>
+              <a class="primary-btn" href="#">לניתוח המלא</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <figure class="media" aria-label="ספורט">
+            <img src="assets/world-cup-2026.jpg" alt="אצטדיון כדורגל" onerror="this.classList.add('is-missing')">
+            <figcaption class="fallback">ספורט</figcaption>
+          </figure>
+          <div class="story-content">
+            <span class="category category--sports">ספורט</span>
+            <h3>מונדיאל 2026: לצד חגיגת הכדורגל, עלייה חדה בשיח פוגעני ברשת</h3>
+            <p>במהלך המונדיאל בצפון אמריקה עלו טענות מצד גורמים מקצועיים לגבי חלוקת המשחקים והעומס על הנבחרות. במקביל, פיפ״א וגורמי ניטור דיווחו על עלייה משמעותית בפוסטים פוגעניים וגזעניים כלפי שחקנים.</p>
+            <div class="source-pills">
+              <a href="#source-youtube">Inside FIFA</a>
+              <a href="#source-x">חשבונות רשמיים של נבחרות</a>
+            </div>
+            <div class="compact-meta">
+              <span>3 דק׳</span>
+              <span>7 מקורות</span>
+              <span>עודכן 13:40</span>
+            </div>
+            <div class="source-drawer">
+              <h4>מקורות</h4>
+              <div class="source-tags">
+                <span>מקור רשמי</span>
+                <span>פרסום ברשת</span>
+                <span>תגובות ציבוריות</span>
+              </div>
+            </div>
+            <div class="actions">
+              <button class="audio-btn" type="button" data-duration="01:51"><span class="play-dot">▶</span><span class="audio-label">האזנה</span><span class="duration">01:51</span></button>
+              <a class="primary-btn" href="#">לניתוח המלא</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <figure class="media" aria-label="טכנולוגיה ופוליטיקה">
+            <img src="assets/x-platform-politics.jpg" alt="טלפון עם רשת חברתית" onerror="this.classList.add('is-missing')">
+            <figcaption class="fallback">טכנולוגיה ופוליטיקה</figcaption>
+          </figure>
+          <div class="story-content">
+            <span class="category category--world">עולם</span>
+            <h3>השרה הבריטית הודיעה על עזיבת X — והמהלך הפך בעצמו לסערת רשת</h3>
+            <p>שרת התרבות והתקשורת הבריטית הודיעה כי היא ומשרדה מפסיקים את השימוש ב-X, בטענה שהפלטפורמה מעודדת פייק ניוז ופגיעה בשיח הדמוקרטי. פוליטיקאים ואנשי תקשורת משני צדדי המפה ביקרו את הצעד וטענו כי מדובר בנטישת זירת שיח מרכזית.</p>
+            <div class="source-pills">
+              <a href="#source-x">X</a>
+              <a href="#source-guardian">The Guardian</a>
+            </div>
+            <div class="compact-meta">
+              <span>2 דק׳</span>
+              <span>4 מקורות</span>
+              <span>עודכן 13:25</span>
+            </div>
+            <div class="source-drawer">
+              <h4>מקורות</h4>
+              <div class="source-tags">
+                <span>פרסום ברשת</span>
+                <span>תגובה מקצועית</span>
+                <span>תגובות ציבוריות</span>
+              </div>
+            </div>
+            <div class="actions">
+              <button class="audio-btn" type="button" data-duration="01:36"><span class="play-dot">▶</span><span class="audio-label">האזנה</span><span class="duration">01:36</span></button>
+              <a class="primary-btn" href="#">לניתוח המלא</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <figure class="media" aria-label="חינוך">
+            <img src="assets/digital-school-israel.jpg" alt="כיתה דיגיטלית" onerror="this.classList.add('is-missing')">
+            <figcaption class="fallback">חינוך</figcaption>
+          </figure>
+          <div class="story-content">
+            <span class="category category--education">חינוך</span>
+            <h3>רפורמת ‘בתי הספר של המחר’: חזון דיגיטלי מול אתגרי תשתית</h3>
+            <p>משרד החינוך הציג רפורמה דיגיטלית הכוללת מעבר לספרי לימוד דיגיטליים, שימוש בכלי AI ושינוי במבנה שיעורי הבית. אנשי חינוך, מנהלים והורים העלו שאלות לגבי תשתיות, הכשרת מורים ופערים בין מרכז לפריפריה.</p>
+            <div class="source-pills">
+              <a href="#source-facebook">Facebook</a>
+              <a href="#source-youtube">YouTube</a>
+              <a href="#source-x">אתר חדשות חינוך</a>
+            </div>
+            <div class="compact-meta">
+              <span>3 דק׳</span>
+              <span>6 מקורות</span>
+              <span>עודכן 12:55</span>
+            </div>
+            <div class="source-drawer">
+              <h4>מקורות</h4>
+              <div class="source-tags">
+                <span>מקור רשמי</span>
+                <span>תגובה מקצועית</span>
+                <span>תגובות ציבוריות</span>
+              </div>
+            </div>
+            <div class="actions">
+              <button class="audio-btn" type="button" data-duration="02:04"><span class="play-dot">▶</span><span class="audio-label">האזנה</span><span class="duration">02:04</span></button>
+              <a class="primary-btn" href="#">לניתוח המלא</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <figure class="media" aria-label="ביטחון וטכנולוגיה">
+            <img src="assets/battlefield-tech.jpg" alt="ציוד טכנולוגי בשטח" onerror="this.classList.add('is-missing')">
+            <figcaption class="fallback">ביטחון וטכנולוגיה</figcaption>
+          </figure>
+          <div class="story-content">
+            <span class="category category--security">ביטחון</span>
+            <h3>טכנולוגיה בשדה הקרב: הצהרות על חדשנות מול עדויות מהשטח</h3>
+            <p>גורמים ביטחוניים הציגו שימוש במערכות מתקדמות, רובוטיקה ובינה מלאכותית לצמצום סיכון ללוחמים. במקביל, אנשי מילואים וקצינים לשעבר תיארו ברשתות אתגרים בסיסיים בציוד, תקשורת ולוגיסטיקה.</p>
+            <div class="source-pills">
+              <a href="#source-linkedin">LinkedIn</a>
+              <a href="#source-facebook">Facebook</a>
+              <a href="#source-x">פורומים ביטחוניים</a>
+            </div>
+            <div class="compact-meta">
+              <span>2 דק׳</span>
+              <span>5 מקורות</span>
+              <span>עודכן 12:35</span>
+            </div>
+            <div class="source-drawer">
+              <h4>מקורות</h4>
+              <div class="source-tags">
+                <span>מקור רשמי</span>
+                <span>פרסום ברשת</span>
+                <span>תגובות ציבוריות</span>
+              </div>
+            </div>
+            <div class="actions">
+              <button class="audio-btn" type="button" data-duration="01:29"><span class="play-dot">▶</span><span class="audio-label">האזנה</span><span class="duration">01:29</span></button>
+              <a class="primary-btn" href="#">לניתוח המלא</a>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <aside class="sidebar" aria-label="מודולים צדדיים">
+      <section class="side-module">
+        <h2>עדכונים חיים</h2>
+        <ul class="side-list">
+          <li class="li--education"><span class="time">14:30</span>חינוך בישראל: מערכת בתי הספר נמצאת בחופשת קיץ; היסודיים סיימו ב־30 ביוני, וחטיבות ותיכונים ב־20 ביוני.</li>
+          <li class="li--education"><span class="time">14:10</span>חינוך בעולם: בפנג׳אב הודיעו על הכנסת לימודי AI לכל בתי הספר הממשלתיים החל מהחודש הבא.</li>
+          <li class="li--security"><span class="time">13:55</span>סייבר: בדיווח על ישראל נרשמה עלייה מכ־1,600 אירועים עוינים ביוני 2025 לכ־4,800 ביוני 2026.</li>
+          <li class="li--sports"><span class="time">13:20</span>מונדיאל 2026: ארגון השחקנים FIFPro קרא לצעדים נוספים נגד שיח גזעני ומפלה כלפי שחקנים.</li>
+        </ul>
+      </section>
+
+      <section class="side-module">
+        <h2>מזג האוויר</h2>
+        <div class="weather-grid">
+          <div><span class="weather-icon">☀️</span><b>תל אביב 29°</b><span>בהיר</span></div>
+          <div><span class="weather-icon">🌤️</span><b>ירושלים 27°</b><span>נעים</span></div>
+          <div><span class="weather-icon">💧</span><b>חיפה 28°</b><span>לח</span></div>
+          <div><span class="weather-icon">🔥</span><b>באר שבע 31°</b><span>חם</span></div>
+        </div>
+      </section>
+
+      <section class="side-module">
+        <h2>ספורט</h2>
+        <ul class="side-list">
+          <li><b>מונדיאל 2026 — תמונת היום</b></li>
+          <li>קנדה מול מרוקו בשמינית הגמר ביוסטון; אונאחי העלה את מרוקו ליתרון בדקה ה־50.</li>
+          <li>ארגון השחקנים FIFPro קרא להגנה רחבה יותר על שחקנים מפני שיח גזעני ומפלה.</li>
+          <li>בדסק הספורט נאספו תגובות רשמיות, דיווחי משחק ושיח ברשת סביב הטורניר.</li>
+        </ul>
+      </section>
+
+      <section class="side-module">
+        <h2>מדד רעש ברשת</h2>
+        <div class="score-row">
+          <span>שיח עובדתי</span>
+          <span class="bar-track"><span class="bar" style="width: 36%"></span></span>
+          <span>36%</span>
+        </div>
+        <div class="score-row">
+          <span>תגובות ופרשנות</span>
+          <span class="bar-track"><span class="bar" style="width: 48%"></span></span>
+          <span>48%</span>
+        </div>
+        <div class="score-row">
+          <span>הומור וממים</span>
+          <span class="bar-track"><span class="bar" style="width: 16%"></span></span>
+          <span>16%</span>
+        </div>
+      </section>
+
+      <section class="side-module">
+        <h2>הכי נקי מרעש</h2>
+        <div class="clean-list">
+          <a href="#">חזון דיגיטלי מול אתגרי תשתית</a>
+          <a href="#">הצהרות על חדשנות מול עדויות מהשטח</a>
+          <a href="#">עלייה בשיח פוגעני ברשת</a>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <section class="feature-block" id="method">
+    <div class="container">
+      <div class="feature-head">
+        <h2>איך קול הנט מנקה ידיעה?</h2>
+        <div class="mini-flow" aria-label="תהליך">
+          <span>מקור</span>
+          <span>→</span>
+          <span>תגובות</span>
+          <span>→</span>
+          <span>הקשר</span>
+          <span>→</span>
+          <span>תקציר נקי</span>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <b>1</b>
+          <h3>מזהה את האירוע המקורי</h3>
+        </article>
+        <article class="feature-card">
+          <b>2</b>
+          <h3>מאחד פרסומים דומים</h3>
+        </article>
+        <article class="feature-card">
+          <b>3</b>
+          <h3>מפריד עובדות מתגובות</h3>
+        </article>
+        <article class="feature-card">
+          <b>4</b>
+          <h3>כותב תקציר ניטרלי</h3>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer" id="contact">
+    <div class="container footer-inner">
+      <p>דף דמו סטטי להצגת קונספט. אין מדובר באתר חדשות פעיל.</p>
+      <nav class="footer-links" aria-label="קישורי תחתית">
+        <a href="#">אודות</a>
+        <a href="#method">מתודולוגיה</a>
+        <a href="#sources">מקורות</a>
+        <a href="#">פרטיות</a>
+        <a href="#contact">יצירת קשר</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll(".audio-btn").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var label = button.querySelector(".audio-label");
+        var isPlaying = button.classList.toggle("is-playing");
+        label.textContent = isPlaying ? "מנגן..." : (button.closest(".hero") ? "האזנה לכתבה" : "האזנה");
+      });
+    });
+  </script>
+</body>
+</html>
